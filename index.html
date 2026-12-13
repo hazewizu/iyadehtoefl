@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RuangTOEFL ITP — Masterclass, Jadwal 30 Hari & Bank Latsol</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --secondary: #4f46e5;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    .navbar {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+    .nav-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 1.18rem; display: flex; align-items: center; gap: 8px; }
+    .brand span { background: var(--primary); padding: 3px 9px; border-radius: 8px; font-size: 0.8rem; }
+    .stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .pill b { color: #fbbf24; }
+    .reset-btn {
+      background: rgba(239,68,68,0.2);
+      color: #fca5a5;
+      border: 1px solid rgba(239,68,68,0.4);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .container { max-width: 1150px; margin: 20px auto 0; padding: 0 16px; }
+    .hero {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+    .hero h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .hero p { font-size: 0.92rem; opacity: 0.95; margin-bottom: 14px; }
+    .prog-bg { background: rgba(255,255,255,0.25); height: 10px; border-radius: 999px; overflow: hidden; }
+    .prog-fill { background: #fbbf24; height: 100%; width: 0%; transition: width 0.4s; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--muted);
+      transition: 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { font-size: 1.03rem; margin-bottom: 8px; color: var(--primary-dark); }
+    .formula {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .trap-box {
+      background: #fef2f2;
+      border-left: 4px solid var(--danger);
+      padding: 9px 12px;
+      margin: 8px 0;
+      font-size: 0.84rem;
+      border-radius: 0 8px 8px 0;
+      color: #7f1d1d;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 8px;
+      text-align: center;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn.done { background: var(--success); }
+    .btn.outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn.sm { padding: 6px 11px; font-size: 0.78rem; margin-top: 0; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    /* SCHEDULE */
+    .week-block { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .week-title { font-weight: 800; font-size: 1.05rem; color: var(--secondary); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .day-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .day-row:hover { background: #f8fafc; }
+    .day-row.completed { background: #ecfdf5; border-color: #a7f3d0; }
+    .day-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--success); cursor: pointer; }
+    .day-badge { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+    /* QUIZ */
+    .q-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .q-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #1e293b;
+    }
+    .audio-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .transcript {
+      width: 100%;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+      border: 1px dashed #93c5fd;
+      margin-top: 6px;
+    }
+    .q-text { font-weight: 600; font-size: 0.97rem; margin-bottom: 12px; }
+    .q-text u { text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
+    .options { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #f0f9ff; }
+    .opt-btn.correct { background: #d1fae5; border-color: var(--success); color: #065f46; font-weight: 700; }
+    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+    .explain {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      font-size: 0.88rem;
+      display: none;
+    }
+    /* CALC & TAGS */
+    .calc-row { margin-bottom: 16px; }
+    .calc-row label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .score-box {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 20px;
+      border-radius: 14px;
+      text-align: center;
+      margin-top: 16px;
+    }
+    .score-num { font-size: 2.6rem; font-weight: 800; color: #38bdf8; }
+    .tag-web { font-size: 0.72rem; font-weight: 800; color: #047857; background: #d1fae5; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; }
+    .tag-yt { font-size: 0.72rem; font-weight: 800; color: #dc2626; background: #fee2e2; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; }
+    .tag-pdf { font-size: 0.72rem; font-weight: 800; color: #0284c7; background: #e0f2fe; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; }
+    .tag-tip { font-size: 0.72rem; font-weight: 800; color: #6d28d9; background: #ede9fe; padding: 3px 8px; border-radius: 6px; display: inline-block; width: fit-content; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand">RuangTOEFL <span>ITP Ultimate</span></div>
+    <div class="stats">
+      <div class="pill">XP: <b id="xpVal">0</b></div>
+      <div class="pill">Rank: <b id="lvlVal">Pemburu 450</b></div>
+      <div class="pill">Progres: <b id="progText">0%</b></div>
+      <button class="reset-btn" onclick="resetProgress()">Reset</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>Masterclass Persiapan TOEFL ITP (Jadwal 30 Hari + Cheat Sheet + Latsol)</h1>
+    <p>Ikuti roadmap harian 30 hari, kuasai pola soal &amp; jebakan yang paling sering muncul di tes TOEFL ITP, kerjakan 24 soal interaktif + audio, dan akses gudang ratusan bank soal gratis.</p>
+    <div class="prog-bg"><div class="prog-fill" id="progBar"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('jadwal', this)">1. Jadwal 30 Hari</button>
+    <button class="tab-btn" onclick="openTab('tips', this)">2. Cheat Sheet &amp; Pola Soal</button>
+    <button class="tab-btn" onclick="openTab('materi', this)">3. Rumus Longman (1–60)</button>
+    <button class="tab-btn" onclick="openTab('latsol', this)">4. Latsol + Audio (24 Soal)</button>
+    <button class="tab-btn" onclick="openTab('sumber', this)">5. Gudang Web, PDF &amp; YouTube</button>
+    <button class="tab-btn" onclick="openTab('errorlog', this)">6. Error Log (<span id="errCount">0</span>)</button>
+    <button class="tab-btn" onclick="openTab('kalkulator', this)">7. Kalkulator Skor</button>
+  </div>
+
+  <!-- TAB 1: JADWAL 30 HARI -->
+  <div id="jadwal" class="panel active">
+    <div id="scheduleContainer"></div>
+  </div>
+
+  <!-- TAB 2: CHEAT SHEET & POLA SOAL SERING KELUAR -->
+  <div id="tips" class="panel">
+    <div class="filter-bar">
+      <button class="btn" onclick="filterTips('all')">Semua Pola Soal (16)</button>
+      <button class="btn outline" onclick="filterTips('Listening')">Listening Part A–C</button>
+      <button class="btn outline" onclick="filterTips('Structure')">Structure (No. 1–15)</button>
+      <button class="btn outline" onclick="filterTips('Written')">Written Expression (No. 16–40)</button>
+      <button class="btn outline" onclick="filterTips('Reading')">Reading &amp; Waktu</button>
+    </div>
+    <div class="grid" id="tipsGrid"></div>
+  </div>
+
+  <!-- TAB 3: MATERI LONGMAN -->
+  <div id="materi" class="panel">
+    <div class="grid" id="materiGrid"></div>
+  </div>
+
+  <!-- TAB 4: LATSOL BAWAAN -->
+  <div id="latsol" class="panel">
+    <div class="filter-bar">
+      <button class="btn" onclick="filterQ('all')">Semua (24 Soal)</button>
+      <button class="btn outline" onclick="filterQ('Listening')">Listening Audio (5)</button>
+      <button class="btn outline" onclick="filterQ('Structure')">Structure &amp; Written (14)</button>
+      <button class="btn outline" onclick="filterQ('Reading')">Reading (5)</button>
+    </div>
+    <div id="quizContainer"></div>
+  </div>
+
+  <!-- TAB 5: GUDANG WEB LATSOL, PDF & YOUTUBE -->
+  <div id="sumber" class="panel">
+    <div class="filter-bar">
+      <button class="btn" onclick="filterRes('all')">Semua Sumber (12)</button>
+      <button class="btn outline" onclick="filterRes('web')">Web Bank Latsol Gratis</button>
+      <button class="btn outline" onclick="filterRes('pdf')">Buku PDF &amp; Soal Resmi ETS</button>
+      <button class="btn outline" onclick="filterRes('yt')">Tutor &amp; Simulasi YouTube</button>
+    </div>
+    <div class="grid" id="resGrid"></div>
+  </div>
+
+  <!-- TAB 6: ERROR LOG -->
+  <div id="errorlog" class="panel">
+    <div class="card">
+      <h3>Buku Catatan Kesalahan Otomatis (Error Log)</h3>
+      <p style="font-size:0.9rem;color:var(--muted);margin-bottom:14px;">Setiap soal yang salah dijawab di Tab Latsol otomatis masuk ke sini agar kamu bisa mengulang konsep yang masih lemah.</p>
+      <div id="errorList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 7: KALKULATOR -->
+  <div id="kalkulator" class="panel">
+    <div class="card" style="max-width:650px;margin:0 auto;">
+      <h3>Simulasi Konversi Skor Resmi TOEFL ITP (310 – 677)</h3>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:16px;">Geser jumlah jawaban benar pada tiap sesi untuk melihat estimasi skor akhir dan target kelulusan:</p>
+      <div class="calc-row">
+        <label><span>Section 1: Listening Comprehension (Benar)</span><span id="lVal">36 / 50</span></label>
+        <input type="range" min="0" max="50" value="36" id="lRange" oninput="calcScore()">
+      </div>
+      <div class="calc-row">
+        <label><span>Section 2: Structure &amp; Written Expression (Benar)</span><span id="sVal">30 / 40</span></label>
+        <input type="range" min="0" max="40" value="30" id="sRange" oninput="calcScore()">
+      </div>
+      <div class="calc-row">
+        <label><span>Section 3: Reading Comprehension (Benar)</span><span id="rVal">36 / 50</span></label>
+        <input type="range" min="0" max="50" value="36" id="rRange" oninput="calcScore()">
+      </div>
+      <div class="score-box">
+        <div style="font-size:0.85rem;opacity:0.8;">ESTIMASI SKOR TOEFL ITP KAMU</div>
+        <div class="score-num" id="totalScore">550</div>
+        <div id="scoreTarget" style="font-size:0.9rem;color:#34d399;font-weight:700;margin-top:4px;">Luar Biasa! Memenuhi syarat Beasiswa LPDP, S2/S3 &amp; Instansi!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const memStore = {};
+  function getStore(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return memStore[key] !== undefined ? memStore[key] : fallback; }
+  }
+  function setStore(key, val) {
+    memStore[key] = val;
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let state = getStore('ruang_toefl_itp_v3', { xp: 0, doneMateri: [], doneDays: [], wrongIds: [] });
+
+  function resetProgress() {
+    if (confirm('Reset semua progres XP, jadwal harian, dan error log?')) {
+      state = { xp: 0, doneMateri: [], doneDays: [], wrongIds: [] };
+      setStore('ruang_toefl_itp_v3', state);
+      renderSchedule(); renderMateri(); renderErrors(); updateHeader();
+    }
+  }
+
+  // DATA 1: JADWAL 30 HARI
+  const scheduleData = [
+    {
+      week: 'Minggu 1 (Hari 1–7): Diagnostik, Fondasi & Listening Comprehension',
+      days: [
+        { d: 'Hari 1', task: 'Kerjakan 1 paket Pre-Test Diagnostik (di Exam English / ETS Sample) untuk mengukur skor awal tanpa kamus.' },
+        { d: 'Hari 2', task: 'Kuasai Parts of Speech & hafalkan 30 kata pertama dari 570 Academic Word List (AWL Sublist 1).' },
+        { d: 'Hari 3', task: 'Listening Part A (Short Conversations): Tonton playlist Yanto Tanjung Skill 1–6 (Second Line, Sinonim & Similar Sounds).' },
+        { d: 'Hari 4', task: 'Listening Part A: Pelajari Skill 7–13 (Negative Expressions, Double Negatives, Wish & Conditional Inversion).' },
+        { d: 'Hari 5', task: 'Listening Part A: Pelajari Skill 14–17 (Idioms, Phrasal Verbs & Agreement: So do I / Neither do I) + latihan 30 soal.' },
+        { d: 'Hari 6', task: 'Listening Part B & C (Long Conversations & Talks): Latihan teknik note-taking simbol (→, ↑, ↓, ≠) & menentukan topik utama.' },
+        { d: 'Hari 7', task: 'Review Minggu 1: Kerjakan 1 set full Listening 50 soal (35 menit) di YouTube & catat kesalahan di Error Log.' }
+      ]
+    },
+    {
+      week: 'Minggu 2 (Hari 8–14): Structure (Soal No. 1–15) — Pendongkrak Skor Tercepat',
+      days: [
+        { d: 'Hari 8', task: 'Structure Skill 1–5: Identifikasi Subject & Main Verb, coret Prepositional Phrases & Appositives.' },
+        { d: 'Hari 9', task: 'Structure Skill 6–8: Coordinate Connectors (and, but, so) & Adverb Clauses (because, although, while).' },
+        { d: 'Hari 10', task: 'Structure Skill 9–12: Noun Clauses (what, whether, that) & Adjective Clauses (who, whom, which, whose, where).' },
+        { d: 'Hari 11', task: 'Structure Skill 13–14: Reduced Adjective & Adverb Clauses (Participles V-ing aktif vs V3 pasif).' },
+        { d: 'Hari 12', task: 'Structure Skill 15–19: Inverted Subject & Verb setelah kata negatif (Never, Rarely, Not only) & pengandaian tanpa "if" (Had, Were, Should).' },
+        { d: 'Hari 13', task: 'Latihan intensif 45 soal Structure (No. 1–15) di UsingEnglish & Exam English dengan target waktu 30 detik/soal.' },
+        { d: 'Hari 14', task: 'Review Minggu 2: Hafalkan kembali 50 kata AWL Sublist 2 & evaluasi semua soal Structure yang masih salah.' }
+      ]
+    },
+    {
+      week: 'Minggu 3 (Hari 15–21): Written Expression (No. 16–40) & Reading Comprehension',
+      days: [
+        { d: 'Hari 15', task: 'Written Expression Skill 20–23: Subject-Verb Agreement dengan ekspresi kuantitas (all/most/some of the...) & Parallel Structure.' },
+        { d: 'Hari 16', task: 'Written Expression Skill 24–29: Paired Conjunctions (both...and, neither...nor) & Comparatives/Superlatives (than, as...as, the -er...the -er).' },
+        { d: 'Hari 17', task: 'Written Expression Skill 30–38: Tenses, Passive Voice (be + V3 + by), Causative Verbs (make/have/get), & Subjunctive.' },
+        { d: 'Hari 18', task: 'Written Expression Skill 39–60: Singular/Plural Nouns, Countable vs Uncountable, Word Form (-ly vs Adj), Another vs Other, Like vs Alike.' },
+        { d: 'Hari 19', task: 'Reading Skill 1–5: Teknik Skimming kalimat pertama tiap paragraf untuk Main Idea, Organization of Ideas, & Stated Details.' },
+        { d: 'Hari 20', task: 'Reading Skill 6–11: Unstated Details (NOT/EXCEPT), Pronoun Referents, Implied Details, & Vocabulary in Context.' },
+        { d: 'Hari 21', task: 'Review Minggu 3: Kerjakan 1 paket full Structure & Written Expression (40 soal dalam 25 menit) + 2 teks Reading.' }
+      ]
+    },
+    {
+      week: 'Minggu 4 (Hari 22–30): Simulasi Full Test, Manajemen Waktu & Finalisasi',
+      days: [
+        { d: 'Hari 22', task: 'Latihan khusus kecepatan Reading: 5 teks (50 soal) dalam 55 menit (maksimal 11 menit per teks).' },
+        { d: 'Hari 23', task: 'Simulasi Full Test #1 (115 menit tanpa jeda sesuai jam tes asli) + hitung skor di Tab Kalkulator.' },
+        { d: 'Hari 24', task: 'Bedah total hasil Simulasi #1: tulis setiap nomor yang salah ke Error Log beserta alasan aturan grammar/teksnya.' },
+        { d: 'Hari 25', task: 'Drilling topik terlemah berdasarkan Error Log (kerjakan minimal 30 soal pada sub-topik yang paling sering salah).' },
+        { d: 'Hari 26', task: 'Simulasi Full Test #2 (115 menit) dengan strategi pembagian waktu ketat (Structure 1–15: 7 mnt, Written 16–40: 18 mnt).' },
+        { d: 'Hari 27', task: 'Bedah total hasil Simulasi #2 & ulangi seluruh soal di Tab Latsol dan Error Log.' },
+        { d: 'Hari 28', task: 'Simulasi Full Test #3 (Gladi Bersih terakhir untuk mengunci stamina fokus 2 jam).' },
+        { d: 'Hari 29', task: 'H-2: Berhenti mengerjakan soal berat. Baca santai Tab Cheat Sheet & Pola Soal + daftar 570 AWL.' },
+        { d: 'Hari 30', task: 'H-1: Siapkan kartu identitas/dokumen ujian, cek lokasi/perangkat tes, dan tidur cukup 7–8 jam!' }
+      ]
+    }
+  ];
+
+  // DATA 2: CHEAT SHEET & POLA SOAL SERING KELUAR
+  const tipsData = [
+    {
+      cat: 'Listening',
+      title: '1. Aturan Emas "Second Line" (Part A)',
+      body: 'Dalam percakapan pendek (Soal No. 1–30), pembicara pertama hanya memberi pengantar. <strong>85% jawaban benar merupakan parafrasa/sinonim dari ucapan pembicara kedua</strong>.',
+      trap: 'Jebakan: Jangan pilih opsi yang mengulang kata persis sama seperti yang diucapkan pembicara pertama.'
+    },
+    {
+      cat: 'Listening',
+      title: '2. Jebakan "Similar Sounds" (Bunyi Mirip)',
+      body: 'Pembuat soal ETS sengaja memasukkan kata yang bunyinya mirip dengan kata kunci di audio untuk mengecoh peserta yang kurang fokus.',
+      trap: 'Contoh: Audio menyebut "apartment" atau "crowded", lalu opsi jawaban menulis "department" atau "clouded" → 90% itu pengecoh!'
+    },
+    {
+      cat: 'Listening',
+      title: '3. Pembalikan Makna "Wish" & "Conditional"',
+      body: 'Kalimat pengandaian selalu bermakna kebalikan dari fakta sebenarnya. Jika pembicara berkata <i>"I wish I had gone to the concert"</i>, faktanya ia <strong>tidak pergi</strong>.',
+      trap: 'Pola: Wish + Past (V2) → fakta Present negatif. Wish + Past Perfect (had V3) → fakta Past negatif.'
+    },
+    {
+      cat: 'Listening',
+      title: '4. Double Negatives & Almost Negatives',
+      body: 'Dua penyangkalan dalam satu kalimat menghasilkan makna positif: <i>"It is not impossible"</i> = <strong>It is possible</strong>. Kata <i>hardly, barely, rarely, seldom</i> bermakna hampir tidak pernah.',
+      trap: 'Hati-hati pada perbandingan negatif: "Nobody works harder than John" = John adalah pekerja paling keras.'
+    },
+    {
+      cat: 'Listening',
+      title: '5. Strategi Listening Part B & C (Long Talks)',
+      body: 'Dengarkan baik-baik <strong>2 kalimat pertama</strong> karena hampir selalu menjadi jawaban soal nomor pertama (Topik Utama). Urutan pertanyaan selalu mengikuti urutan jalannya cerita di audio.',
+      trap: 'Jangan membaca opsi jawaban terlalu lama saat audio sudah mulai diputar; gunakan simbol cepat saat mencatat.'
+    },
+    {
+      cat: 'Structure',
+      title: '6. Jebakan Prepositional Phrase & Appositive',
+      body: 'Kata benda yang didahului preposisi (<i>in, on, at, of, for, with, by, during</i>) atau diapit dua koma (Appositive) <strong>TIDAK PERNAH bisa menjadi Subject atau Verb utama</strong>.',
+      trap: 'Contoh: "The collection [of rare stamps] (is/are) valuable." → Subject-nya "collection" (tunggal), maka jawabannya "is".'
+    },
+    {
+      cat: 'Structure',
+      title: '7. Rumus Mutlak Connector vs Main Verb',
+      body: 'Hitung jumlah kata kerja utama (Main Verb) dan kata penghubung (Connector: <i>who, which, that, because, although, and</i>). Rumus wajib: <strong>Jumlah Main Verb = Jumlah Connector + 1</strong>.',
+      trap: 'Jika ada 2 kata kerja utama tanpa ada 1 pun connector di kalimat, kalimat tersebut pasti salah (Comma Splice / Run-on).'
+    },
+    {
+      cat: 'Structure',
+      title: '8. Reduced Clauses (V-ing vs V3)',
+      body: 'Jika kalimat sudah punya Subject & Main Verb lengkap, bagian kosong di tengah kalimat sering kali berupa penyingkatan klausa: gunakan <strong>V-ing</strong> jika bermakna aktif, dan <strong>V3</strong> jika bermakna pasif.',
+      trap: 'Ciri cepat V3 pasif: biasanya diikuti kata depan "by", "in", "at", atau keterangan waktu tanpa objek langsung.'
+    },
+    {
+      cat: 'Structure',
+      title: '9. Negative Inversion & Conditional Tanpa "If"',
+      body: 'Jika kalimat diawali kata negatif (<i>Never, Rarely, Hardly, Seldom, Not only, Nowhere</i>) atau pengandaian tanpa "if" (<i>Had, Were, Should</i>), posisinya dibalik menjadi <strong>[Auxiliary + Subject + Verb]</strong>.',
+      trap: 'Contoh: "Had I known..." = "If I had known...". Jangan tertipu mengira itu kalimat tanya!'
+    },
+    {
+      cat: 'Structure',
+      title: '10. Causative Verbs & Subjunctive (Langganan Keluar!)',
+      body: '<strong>Causative:</strong> make / have / let + orang + <strong>V1 (tanpa to)</strong>; get + orang + <strong>to V1</strong>; have/get + benda + <strong>V3</strong>.<br><strong>Subjunctive:</strong> suggest / recommend / insist / essential + that + S + <strong>V1 murni (tanpa -s/-ed)</strong>.',
+      trap: 'Contoh Subjunctive: "The doctor recommended that he <u>take</u> (bukan takes) the medicine."'
+    },
+    {
+      cat: 'Written',
+      title: '11. Word Form: Adverb (-ly) vs Adjective',
+      body: 'Soal Written Expression (No. 16–40) sangat sering menukar Adjective dan Adverb. Ingat: <strong>Adjective menerangkan Noun</strong>, sedangkan <strong>Adverb (-ly) menerangkan Verb, Adjective, atau Adverb lain</strong>.',
+      trap: 'Cek kata sebelum/sesudah kata bergaris bawah berakhiran "-ly": jika menempel pada kata benda (Noun), itu salah!'
+    },
+    {
+      cat: 'Written',
+      title: '12. Parallel Structure & Paired Conjunctions',
+      body: 'Kata sebelum dan sesudah <i>and, but, or</i> serta pasangan <i>both...and, either...or, neither...nor, not only...but also</i> wajib setara kelas katanya (Noun-Noun, V-ing-V-ing, Adj-Adj).',
+      trap: 'Cek juga perbandingan: "The climate of Bali is warmer than <u>that of</u> (bukan hanya than) Jakarta."'
+    },
+    {
+      cat: 'Written',
+      title: '13. Jebakan Kata yang Sering Tertukar',
+      body: '• <strong>Another</strong> + singular countable | <strong>Other</strong> + plural/uncountable.<br>• <strong>Many / Few / Number of</strong> + plural | <strong>Much / Little / Amount of</strong> + uncountable.<br>• <strong>Alike</strong> hanya di akhir kalimat | <strong>Like</strong> diikuti Noun.',
+      trap: 'Hati-hati pada Uncountable Nouns yang sering diberi akhiran "-s" palsu: informations, equipments, furnitures, advices, researches → SEMUANYA SALAH!'
+    },
+    {
+      cat: 'Written',
+      title: '14. Passive Voice & Pronoun Reference',
+      body: 'Jika subjek kalimat berupa benda mati (<i>The bridge, The theory</i>) dan diikuti kata <strong>by</strong>, kata kerjanya wajib berbentuk pasif (<strong>to be + V3</strong>). Cek juga kesesuaian kata ganti (<i>its</i> untuk tunggal vs <i>their</i> untuk jamak).',
+      trap: 'Kata "Each", "Every", "One of the + plural noun" selalu memakai kata kerja tunggal (is/has/was) dan kata ganti tunggal (his/her/its).'
+    },
+    {
+      cat: 'Reading',
+      title: '15. Peta Kalimat Pertama & Eliminasi Kata Mutlak',
+      body: 'Jangan baca seluruh teks di awal! Baca <strong>kalimat pertama setiap paragraf</strong> dalam 30 detik untuk memetakan ide pokok, lalu langsung baca pertanyaan dan scan kata kuncinya.',
+      trap: 'Eliminasi opsi jawaban yang memakai kata mutlak seperti: <strong>always, never, all, none, only, impossible, must</strong> (hampir selalu salah di teks ilmiah).'
+    },
+    {
+      cat: 'Reading',
+      title: '16. Strategi Pembagian Waktu Hari-H Ujian',
+      body: '• <strong>Listening (35 menit):</strong> Ikuti tempo audio, jangan terpaku pada soal yang sudah lewat.<br>• <strong>Structure (25 menit / 40 soal):</strong> Selesaikan No. 1–15 dalam <strong>7 menit</strong>, sisa <strong>18 menit</strong> untuk No. 16–40.<br>• <strong>Reading (55 menit / 50 soal):</strong> Maksimal <strong>11 menit per bacaan</strong>.',
+      trap: 'Tidak ada pengurangan nilai untuk jawaban salah di TOEFL ITP — pastikan seluruh 140 bulatan terisi sebelum waktu habis!'
+    }
+  ];
+
+  // DATA 3: MATERI LONGMAN
+  const materiData = [
+    {
+      id: 'm1',
+      title: 'Skill 1–5: Subject, Main Verb & Jebakan Preposisi',
+      desc: 'Setiap kalimat TOEFL wajib punya minimal 1 Subject dan 1 Main Verb. Kata benda setelah preposisi (in, on, at, of, with, by) BUKAN Subject.',
+      formula: 'Rumus: [Subject] + (Prepositional Phrase / Appositive) + [Main Verb]. Coret keterangan di antara dua koma sebelum mencari Verb!'
+    },
+    {
+      id: 'm2',
+      title: 'Skill 6–12: Clauses & Rumus Jumlah Connector',
+      desc: 'Menggabungkan dua klausa menggunakan Coordinate (and, but, so), Adverb (because, although), Adjective (who, which, that), dan Noun Clause.',
+      formula: 'Rumus Mutlak: Jumlah Main Verb = Jumlah Connector + 1. Jika ada 2 Verb utama, wajib ada tepat 1 Connector.'
+    },
+    {
+      id: 'm3',
+      title: 'Skill 13–14: Reduced Clauses (Participles V-ing / V3)',
+      desc: 'Penyingkatan Adjective/Adverb Clause dengan membuang connector dan to be. Sering muncul sebagai pengecoh kata kerja utama.',
+      formula: 'Makna Aktif → gunakan V-ing (The man standing there...). Makna Pasif → gunakan V3 (The letter written yesterday...).'
+    },
+    {
+      id: 'm4',
+      title: 'Skill 15–19: Inverted Subject & Verb (Pembalikan)',
+      desc: 'Susunan kalimat dibalik menjadi [Auxiliary + Subject + Verb] jika diawali ekspresi negatif atau kalimat pengandaian tanpa "if".',
+      formula: 'Pemicu: Never, Rarely, Hardly, Not only, Only once + [do/does/did/have/has/had/will] + Subject.'
+    },
+    {
+      id: 'm5',
+      title: 'Skill 20–29: Parallel Structure & Paired Conjunctions',
+      desc: 'Elemen yang dihubungkan oleh kata sambung setara wajib memiliki kelas kata yang sama (Noun dengan Noun, V-ing dengan V-ing).',
+      formula: 'Pasangan Wajib: both...and | either...or | neither...nor | not only...but also | the same...as.'
+    },
+    {
+      id: 'm6',
+      title: 'Skill 30–60: Written Expression (Error Recognition)',
+      desc: 'Mencari 1 kata/frasa yang salah dari 4 pilihan bergaris bawah (A, B, C, D). Fokus pada Word Form (-ly vs Adjective), Plural/Singular, dan Passive.',
+      formula: 'Cek cepat: Many/Few/Several + Jamak (-s) | Much/Little + Uncountable | Benda mati + by → wajib [to be + V3].'
+    },
+    {
+      id: 'm7',
+      title: 'Listening Part A–C: Second Line & Similar Sounds',
+      desc: 'Pada percakapan pendek (Part A), 85% jawaban ada pada ucapan pembicara kedua dalam bentuk sinonim/parafrasa.',
+      formula: 'Jebakan Utama: Hindari opsi yang bunyinya mirip dengan kata di audio (misal audio "apartment" vs opsi "department").'
+    },
+    {
+      id: 'm8',
+      title: 'Reading Comprehension: Skimming, Scanning & Eliminasi',
+      desc: 'Jangan baca seluruh teks di awal. Baca kalimat pertama tiap paragraf untuk memetakan ide pokok, lalu gunakan kata kunci soal untuk scanning.',
+      formula: 'Eliminasi Opsi Ekstrem: Hindari jawaban yang mengandung kata mutlak seperti always, never, all, none, only.'
+    }
+  ];
+
+  // DATA 4: RESOURCES
+  const resourceData = [
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • PULUHAN PAKET SOAL',
+      title: 'Exam English — TOEFL Practice Hub',
+      desc: 'Situs latihan ujian bahasa Inggris paling lengkap untuk format TOEFL PBT/ITP. Tersedia puluhan paket soal Structure, Listening, Reading, dan Vocabulary dengan koreksi otomatis.',
+      url: 'https://www.examenglish.com/TOEFL/index.php',
+      btnText: 'Buka Bank Soal Exam English ↗'
+    },
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • SIMULASI GRATIS',
+      title: '4Tests — Free TOEFL Practice Exam',
+      desc: 'Bank soal gratis berbasis web untuk melatih kecepatan dan ketelitian Grammar/Structure, Reading Comprehension, serta Listening.',
+      url: 'https://www.4tests.com/toefl',
+      btnText: 'Mulai Latsol di 4Tests ↗'
+    },
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • ERROR IDENTIFICATION',
+      title: 'EnglishClub — TOEFL Structure & Reading',
+      desc: 'Latihan soal pilihan ganda dan pencarian kesalahan kalimat (Written Expression) yang dirancang khusus menyerupai pola soal resmi ETS.',
+      url: 'https://www.englishclub.com/esl-exams/ets-toefl-practice.php',
+      btnText: 'Kerjakan Soal EnglishClub ↗'
+    },
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • 500+ KUIS GRAMMAR',
+      title: 'UsingEnglish — ESL & TOEFL Grammar Quizzes',
+      desc: 'Kumpulan ratusan kuis grammar spesifik per bab (Subject-Verb Agreement, Clauses, Participles, Inversion, Prepositions) untuk menaklukkan sesi Structure.',
+      url: 'https://www.usingenglish.com/quizzes/',
+      btnText: 'Pilih Topik Kuis Grammar ↗'
+    },
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • PEMBAHASAN LENGKAP',
+      title: 'Union Test Prep — Free TOEFL Practice & Flashcards',
+      desc: 'Soal latihan gratis per sesi lengkap dengan pembahasan detail setiap pilihan jawaban dan kartu kosakata akademik.',
+      url: 'https://uniontestprep.com/toefl/practice-test',
+      btnText: 'Buka Union Test Prep ↗'
+    },
+    {
+      type: 'web',
+      tag: 'WEB BANK LATSOL • FULL PRACTICE',
+      title: 'Test-Guide — Free TOEFL Practice Tests',
+      desc: 'Direktori tes simulasi TOEFL gratis per bagian (Reading, Listening, Structure) dengan skor langsung.',
+      url: 'https://www.test-guide.com/free-toefl-practice-tests.html',
+      btnText: 'Buka Test-Guide ↗'
+    },
+    {
+      type: 'pdf',
+      tag: 'SOAL RESMI ETS • AUDIO MP3 + PDF',
+      title: 'ETS Official TOEFL ITP Sample Questions',
+      desc: 'Contoh soal resmi langsung dari pembuat tes ETS mencakup audio MP3 Listening asli, Structure & Written Expression, Reading, dan kunci jawaban.',
+      url: 'https://www.ets.org/toefl_itp/content/sample_questions.html',
+      btnText: 'Buka Soal Resmi ETS ↗'
+    },
+    {
+      type: 'pdf',
+      tag: 'BUKU PDF DIGITAL • KITAB WAJIB ITP',
+      title: 'Longman Preparation Course for the TOEFL Test (Archive.org)',
+      desc: 'Akses perpustakaan digital gratis untuk buku legendaris karya Deborah Phillips yang berisi ribuan soal latihan per skill dan full practice tests.',
+      url: 'https://archive.org/search?query=Longman+Preparation+Course+for+the+TOEFL+Test',
+      btnText: 'Cari Buku Longman di Archive.org ↗'
+    },
+    {
+      type: 'pdf',
+      tag: 'DAFTAR KOSAKATA RESMI • AWL 570',
+      title: '570 Academic Word List (Victoria University)',
+      desc: 'Daftar resmi 570 rumpun kata akademik (Sublist 1–10) yang wajib dikuasai untuk mendongkrak skor Reading dan Listening.',
+      url: 'https://www.wgtn.ac.nz/lals/resources/academicwordlist',
+      btnText: 'Buka Daftar 570 Kata AWL ↗'
+    },
+    {
+      type: 'yt',
+      tag: 'TUTOR YOUTUBE • BAHASA INDONESIA',
+      title: 'Yanto Tanjung — Playlist Lengkap Buku Longman',
+      desc: 'Membahas buku Longman Preparation Course secara urut dari Listening Skill 1–27, Structure Skill 1–60, hingga Reading Skill 1–13 beserta latihan soalnya.',
+      url: 'https://www.youtube.com/@YantoTanjung/playlists',
+      btnText: 'Tonton Playlist Yanto Tanjung ↗'
+    },
+    {
+      type: 'yt',
+      tag: 'SIMULASI YOUTUBE • FULL 50 SOAL LISTENING',
+      title: 'Simulasi Full Listening TOEFL ITP + Kunci Jawaban',
+      desc: 'Kumpulan video simulasi penuh 50 soal Listening TOEFL ITP (Part A, B, C) dengan audio jernih dan pembahasan kunci jawaban.',
+      url: 'https://www.youtube.com/results?search_query=toefl+itp+listening+practice+test+with+answers',
+      btnText: 'Mulai Simulasi Listening ↗'
+    },
+    {
+      type: 'yt',
+      tag: 'TUTOR YOUTUBE • TRIK CEPAT GRAMMAR',
+      title: 'Kampung Inggris LC — Trik Cepat Structure TOEFL',
+      desc: 'Video penjelasan singkat dan mudah dipahami untuk menjawab soal Structure & Written Expression di bawah 20 detik.',
+      url: 'https://www.youtube.com/results?search_query=kampung+inggris+lc+toefl+structure',
+      btnText: 'Tonton Kampung Inggris LC ↗'
+    }
+  ];
+
+  // DATA 5: 24 LATSOL BAWAAN
+  const quizData = [
+    {
+      id: 'q1', cat: 'Listening',
+      speakerA: 'Woman: Are you going to attend the biology seminar this afternoon?',
+      speakerB: 'Man: I wish I could, but I have to finish my lab report before five.',
+      q: 'What does the man imply?',
+      opts: ['He will attend the seminar at five.', 'He cannot go to the seminar because he has an assignment.', 'He has already finished his biology lab report.', 'He is teaching the biology seminar this afternoon.'],
+      ans: 1,
+      exp: 'Pembicara kedua mengatakan "I wish I could, but I have to finish my lab report" → ia tidak bisa datang karena harus menyelesaikan laporan lab.'
+    },
+    {
+      id: 'q2', cat: 'Listening',
+      speakerA: 'Man: Did Sarah buy that expensive laptop she was looking at?',
+      speakerB: 'Woman: She decided to put off the purchase until next semester.',
+      q: 'What did Sarah do?',
+      opts: ['She bought the laptop immediately.', 'She delayed buying the laptop.', 'She put the laptop on her desk.', 'She borrowed a laptop for the semester.'],
+      ans: 1,
+      exp: 'Idiom "put off" bermakna menunda (delay/postpone).'
+    },
+    {
+      id: 'q3', cat: 'Listening',
+      speakerA: 'Woman: The library is so crowded today that I cannot find a single empty seat.',
+      speakerB: 'Man: Why don’t we study in the student lounge upstairs instead?',
+      q: 'What does the man suggest?',
+      opts: ['Waiting until the library closes.', 'Going upstairs to study in another room.', 'Asking the librarian for a chair.', 'Studying outside the campus building.'],
+      ans: 1,
+      exp: '"Why don’t we..." adalah ungkapan saran (suggestion) untuk belajar di lantai atas.'
+    },
+    {
+      id: 'q4', cat: 'Listening',
+      speakerA: 'Man: Have you heard whether Professor Miller approved our research proposal?',
+      speakerB: 'Woman: Not yet, she said she would look it over during the weekend.',
+      q: 'What does the woman say about Professor Miller?',
+      opts: ['She has already rejected the proposal.', 'She will review the proposal during the weekend.', 'She lost the students’ research proposal.', 'She asked the students to rewrite it immediately.'],
+      ans: 1,
+      exp: 'Idiom "look over" bermakna memeriksa/meninjau (review).'
+    },
+    {
+      id: 'q5', cat: 'Listening',
+      speakerA: 'Woman: I thought the chemistry midterm exam was going to be extremely difficult.',
+      speakerB: 'Man: It turned out to be a piece of cake, didn’t it?',
+      q: 'What does the man mean?',
+      opts: ['He ate a piece of cake after the exam.', 'The chemistry exam was very easy.', 'The exam was harder than he expected.', 'He forgot to study for the chemistry test.'],
+      ans: 1,
+      exp: 'Idiom "a piece of cake" bermakna sangat mudah (very easy).'
+    },
+    {
+      id: 'q6', cat: 'Structure',
+      q: 'The migration patterns of monarch butterflies _______ studied extensively by entomologists for decades.',
+      opts: ['has been', 'have been', 'is being', 'was'],
+      ans: 1,
+      exp: 'Subject utamanya "patterns" (jamak), bukan "butterflies". Dengan keterangan "for decades", gunakan Present Perfect jamak: "have been".'
+    },
+    {
+      id: 'q7', cat: 'Structure',
+      q: '_______ the severe volcanic eruption in 1815, Mount Tambora caused global temperatures to drop significantly.',
+      opts: ['Because', 'Although', 'Because of', 'Despite of'],
+      ans: 2,
+      exp: 'Diikuti Noun Phrase ("the severe volcanic eruption"), sehingga wajib memakai preposisi "Because of".'
+    },
+    {
+      id: 'q8', cat: 'Structure',
+      q: 'Not only _______ vital nutrients to the soil, but earthworms also improve its aeration and drainage.',
+      opts: ['do earthworms add', 'earthworms add', 'earthworms do add', 'adding earthworms'],
+      ans: 0,
+      exp: 'Negative Inversion setelah "Not only" wajib membalik susunan menjadi [Auxiliary + Subject + Verb]: "do earthworms add".'
+    },
+    {
+      id: 'q9', cat: 'Structure',
+      q: 'The documents _______ by the committee yesterday will be published in the annual journal next month.',
+      opts: ['approved', 'approving', 'were approved', 'which approved'],
+      ans: 0,
+      exp: 'Reduced Adjective Clause bermakna pasif ("which were approved") disingkat menjadi V3: "approved".'
+    },
+    {
+      id: 'q10', cat: 'Structure',
+      q: 'Rarely _______ such a high concentration of marine biodiversity in temperate coastal waters.',
+      opts: ['scientists observe', 'do scientists observe', 'scientists are observing', 'observing scientists'],
+      ans: 1,
+      exp: 'Kata keterangan negatif "Rarely" di awal kalimat memicu inversi: "do scientists observe".'
+    },
+    {
+      id: 'q11', cat: 'Structure',
+      q: 'The university advisor recommended that every freshman _______ an introductory academic writing course.',
+      opts: ['takes', 'take', 'took', 'taking'],
+      ans: 1,
+      exp: 'Aturan Subjunctive: setelah "recommend that + Subject", kata kerja wajib memakai V1 murni (bare infinitive) tanpa "-s": "take".'
+    },
+    {
+      id: 'q12', cat: 'Structure',
+      q: '_______ its small size, the hummingbird has one of the highest metabolic rates of any warm-blooded animal.',
+      opts: ['Although', 'Despite', 'In spite', 'However'],
+      ans: 1,
+      exp: '"Despite" diikuti langsung oleh Noun Phrase ("its small size") tanpa kata depan "of".'
+    },
+    {
+      id: 'q13', cat: 'Structure',
+      q: '_______ had the astronomer calibrated the radio telescope than an unusual signal appeared on the monitor.',
+      opts: ['No sooner', 'Hardly', 'Not only', 'Seldom'],
+      ans: 0,
+      exp: 'Pasangan idiom inversi wajib: "No sooner + had + S + V3 + than...". (Hardly berpasangan dengan "when").'
+    },
+    {
+      id: 'q14', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br>Tropical rainforests <u>play</u> (A) a <u>crucially</u> (B) role in <u>regulating</u> (C) the Earth’s <u>climate</u> (D).',
+      opts: ['(A) play', '(B) crucially', '(C) regulating', '(D) climate'],
+      ans: 1,
+      exp: '"role" adalah Noun, sehingga harus diterangkan oleh Adjective "crucial", bukan Adverb "crucially".'
+    },
+    {
+      id: 'q15', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br><u>Several</u> (A) new <u>species</u> (B) of deep-sea fish <u>was</u> (C) discovered during the <u>expedition</u> (D).',
+      opts: ['(A) Several', '(B) species', '(C) was', '(D) expedition'],
+      ans: 2,
+      exp: '"Several new species" adalah subjek jamak, maka kata kerja pasifnya harus "were", bukan "was".'
+    },
+    {
+      id: 'q16', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br>The professor emphasized that the research paper should be <u>accurate</u> (A), <u>concise</u> (B), and <u>organizing</u> (C) <u>logically</u> (D).',
+      opts: ['(A) accurate', '(B) concise', '(C) organizing', '(D) logically'],
+      ans: 2,
+      exp: 'Parallel Structure: "accurate" dan "concise" harus sejajar dengan bentuk pasif "organized".'
+    },
+    {
+      id: 'q17', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br>A <u>large</u> (A) <u>number</u> (B) of <u>informations</u> (C) about ancient trade routes <u>was</u> (D) uncovered by archaeologists.',
+      opts: ['(A) large', '(B) number', '(C) informations', '(D) was'],
+      ans: 2,
+      exp: '"information" adalah Uncountable Noun (tidak bisa dihitung), sehingga tidak boleh ditambah akhiran "-s".'
+    },
+    {
+      id: 'q18', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br>Neither the <u>director</u> (A) nor the <u>actors</u> (B) <u>was</u> (C) satisfied with the final <u>scene</u> (D) of the play.',
+      opts: ['(A) director', '(B) actors', '(C) was', '(D) scene'],
+      ans: 2,
+      exp: 'Pada pola "Neither A nor B", kata kerja mengikuti subjek yang paling dekat ("actors" = jamak), sehingga seharusnya "were".'
+    },
+    {
+      id: 'q19', cat: 'Structure',
+      q: 'Written Expression (Pilih yang SALAH):<br>The lab supervisor <u>had</u> (A) the graduate students <u>to repeat</u> (B) the chemical <u>analysis</u> (C) twice for <u>accuracy</u> (D).',
+      opts: ['(A) had', '(B) to repeat', '(C) analysis', '(D) accuracy'],
+      ans: 1,
+      exp: 'Causative "have/had + orang" wajib diikuti V1 murni tanpa "to" ("repeat", bukan "to repeat").'
+    },
+    {
+      id: 'q20', cat: 'Reading',
+      passage: 'Bioluminescence is the production and emission of light by a living organism. Unlike incandescence, which generates light through heat, bioluminescence is a "cold light" chemical reaction in which less than 20 percent of the energy produces thermal radiation. In the deep ocean, where sunlight cannot penetrate below 200 meters, roughly 76 percent of macroscopic marine organisms rely on bioluminescence to attract prey, deter predators, or communicate with mates.',
+      q: 'According to the passage, how does bioluminescence differ from incandescence?',
+      opts: ['Bioluminescence occurs only in plants on land.', 'Bioluminescence produces very little heat compared to incandescence.', 'Incandescence is commonly used by deep-sea fish.', 'Bioluminescence requires direct sunlight to function.'],
+      ans: 1,
+      exp: 'Teks menyatakan bioluminescence adalah "cold light" di mana kurang dari 20% energinya menghasilkan radiasi panas.'
+    },
+    {
+      id: 'q21', cat: 'Reading',
+      passage: 'Bioluminescence is the production and emission of light by a living organism. Unlike incandescence, which generates light through heat, bioluminescence is a "cold light" chemical reaction in which less than 20 percent of the energy produces thermal radiation. In the deep ocean, where sunlight cannot penetrate below 200 meters, roughly 76 percent of macroscopic marine organisms rely on bioluminescence to attract prey, deter predators, or communicate with mates.',
+      q: 'The word "deter" in the passage is closest in meaning to:',
+      opts: ['discourage', 'attract', 'feed', 'imitate'],
+      ans: 0,
+      exp: 'Dalam konteks menghalau pemangsa ("deter predators"), "deter" bermakna mencegah atau membuat enggan (discourage).'
+    },
+    {
+      id: 'q22', cat: 'Reading',
+      passage: 'Obsidian is a naturally occurring volcanic glass formed when felsic lava extruded from a volcano cools rapidly with minimal crystal growth. Because of this lack of crystalline structure, obsidian fractures with very sharp edges, making it highly prized by prehistoric cultures for crafting cutting tools, arrowheads, and ceremonial blades. Archaeological evidence shows that obsidian was traded across vast distances thousands of years ago.',
+      q: 'What causes obsidian to form without a crystalline structure?',
+      opts: ['Extreme pressure deep underground', 'The rapid cooling of volcanic lava', 'Exposure to ocean water over centuries', 'Prehistoric carving techniques'],
+      ans: 1,
+      exp: 'Kalimat pertama menjelaskan obsidian terbentuk ketika lava mendingin dengan cepat ("cools rapidly with minimal crystal growth").'
+    },
+    {
+      id: 'q23', cat: 'Reading',
+      passage: 'Obsidian is a naturally occurring volcanic glass formed when felsic lava extruded from a volcano cools rapidly with minimal crystal growth. Because of this lack of crystalline structure, obsidian fractures with very sharp edges, making it highly prized by prehistoric cultures for crafting cutting tools, arrowheads, and ceremonial blades. Archaeological evidence shows that obsidian was traded across vast distances thousands of years ago.',
+      q: 'Why was obsidian valuable to prehistoric societies?',
+      opts: ['It could be melted easily to make pottery.', 'It broke into pieces with extremely sharp edges.', 'It was the only stone found near ancient rivers.', 'It was softer than wood and easy to bend.'],
+      ans: 1,
+      exp: 'Teks menyebutkan "obsidian fractures with very sharp edges, making it highly prized... for crafting cutting tools".'
+    },
+    {
+      id: 'q24', cat: 'Reading',
+      passage: 'Dendrochronology, or tree-ring dating, is the scientific method of dating tree rings to the exact year they were formed. Because tree growth is influenced by climatic conditions such as rainfall and temperature, variations in ring width allow scientists to reconstruct past climate patterns. Furthermore, archaeologists match overlapping ring patterns from ancient wooden beams to determine the precise construction dates of historical buildings.',
+      q: 'Which of the following is NOT mentioned as a use of dendrochronology?',
+      opts: ['Determining the exact year a tree ring formed', 'Reconstructing historical climate patterns', 'Dating the construction of ancient wooden structures', 'Predicting future volcanic eruptions'],
+      ans: 3,
+      exp: 'Soal UNSTATED DETAIL (NOT mentioned): Pilihan A, B, dan C disebutkan di teks, sedangkan memprediksi letusan gunung berapi (D) tidak pernah dibahas.'
+    }
+  ];
+
+  // RENDER JADWAL 30 HARI
+  function renderSchedule() {
+    const container = document.getElementById('scheduleContainer');
+    container.innerHTML = scheduleData.map(w => `
+      <div class="week-block">
+        <div class="week-title">${w.week}</div>
+        ${w.days.map(item => {
+          const isDone = state.doneDays.includes(item.d);
+          return `
+            <div class="day-row ${isDone ? 'completed' : ''}" onclick="toggleDay('${item.d}')">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); toggleDay('${item.d}')">
+              <span class="day-badge">${item.d}</span>
+              <div style="font-size:0.9rem;">${item.task}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `).join('');
+    updateHeader();
+  }
+
+  function toggleDay(dayId) {
+    if (state.doneDays.includes(dayId)) {
+      state.doneDays = state.doneDays.filter(d => d !== dayId);
+    } else {
+      state.doneDays.push(dayId);
+      state.xp += 15;
+    }
+    setStore('ruang_toefl_itp_v3', state);
+    renderSchedule();
+  }
+
+  // RENDER TIPS & POLA SOAL
+  let currentTipCat = 'all';
+  function filterTips(cat) { currentTipCat = cat; renderTips(); }
+
+  function renderTips() {
+    const list = currentTipCat === 'all' ? tipsData : tipsData.filter(t => t.cat === currentTipCat);
+    document.getElementById('tipsGrid').innerHTML = list.map(t => `
+      <div class="card">
+        <div>
+          <span class="tag-tip">POLA ${t.cat.toUpperCase()}</span>
+          <h3 style="margin-top:8px;">${t.title}</h3>
+          <p style="font-size:0.89rem;color:#334155;">${t.body}</p>
+        </div>
+        <div class="trap-box">${t.trap}</div>
+      </div>
+    `).join('');
+  }
+
+  // RENDER MATERI LONGMAN
+  function renderMateri() {
+    document.getElementById('materiGrid').innerHTML = materiData.map(m => {
+      const isDone = state.doneMateri.includes(m.id);
+      return `
+        <div class="card">
+          <div>
+            <h3>${m.title}</h3>
+            <p style="font-size:0.9rem;color:#334155;">${m.desc}</p>
+            <div class="formula">${m.formula}</div>
+          </div>
+          <button class="btn ${isDone ? 'done' : ''}" onclick="toggleMateri('${m.id}')">
+            ${isDone ? '✓ Sudah Dikuasai (+25 XP)' : 'Tandai Paham (+25 XP)'}
+          </button>
+        </div>
+      `;
+    }).join('');
+    updateHeader();
+  }
+
+  function toggleMateri(id) {
+    if (!state.doneMateri.includes(id)) {
+      state.doneMateri.push(id);
+      state.xp += 25;
+      setStore('ruang_toefl_itp_v3', state);
+      renderMateri();
+    }
+  }
+
+  // RENDER RESOURCES
+  let currentResFilter = 'all';
+  function filterRes(t) { currentResFilter = t; renderResources(); }
+
+  function renderResources() {
+    const list = currentResFilter === 'all' ? resourceData : resourceData.filter(r => r.type === currentResFilter);
+    document.getElementById('resGrid').innerHTML = list.map(r => {
+      const tagClass = r.type === 'web' ? 'tag-web' : (r.type === 'pdf' ? 'tag-pdf' : 'tag-yt');
+      return `
+        <div class="card">
+          <div>
+            <span class="${tagClass}">${r.tag}</span>
+            <h3 style="margin-top:8px;">${r.title}</h3>
+            <p style="font-size:0.88rem;color:#334155;">${r.desc}</p>
+          </div>
+          <a class="btn" href="${r.url}" target="_blank" rel="noopener">${r.btnText}</a>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // AUDIO & QUIZ
+  function speakDialogue(idx, speed) {
+    if (!('speechSynthesis' in window)) {
+      alert('Browser ini tidak mendukung pemutar suara otomatis. Silakan klik tombol Lihat Transkrip.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const item = quizData[idx];
+    const u1 = new SpeechSynthesisUtterance(item.speakerA.replace(/^(Woman|Man):\s*/i, ''));
+    const u2 = new SpeechSynthesisUtterance(item.speakerB.replace(/^(Woman|Man):\s*/i, ''));
+    u1.lang = 'en-US'; u1.rate = speed; u1.pitch = 1.15;
+    u2.lang = 'en-US'; u2.rate = speed; u2.pitch = 0.85;
+    window.speechSynthesis.speak(u1);
+    window.speechSynthesis.speak(u2);
+  }
+
+  function toggleTranscript(id) {
+    const el = document.getElementById('tr_' + id);
+    el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  let currentFilter = 'all';
+  function filterQ(cat) { currentFilter = cat; renderQuiz(); }
+
+  function renderQuiz() {
+    const list = currentFilter === 'all' ? quizData : quizData.filter(q => q.cat === currentFilter);
+    document.getElementById('quizContainer').innerHTML = list.map(item => {
+      const realIdx = quizData.indexOf(item);
+      return `
+        <div class="q-card">
+          <span class="q-badge">${item.cat} • Soal #${realIdx + 1}</span>
+          ${item.passage ? `<div class="passage-box"><strong>Reading Passage:</strong><br>${item.passage}</div>` : ''}
+          ${item.cat === 'Listening' ? `
+            <div class="audio-box">
+              <button class="btn sm" onclick="speakDialogue(${realIdx}, 0.95)">▶ Putar Normal (1.0x)</button>
+              <button class="btn outline sm" onclick="speakDialogue(${realIdx}, 0.78)">🐢 Putar Pelan (0.8x)</button>
+              <button class="btn outline sm" onclick="toggleTranscript('${item.id}')">Transkrip</button>
+              <div class="transcript" id="tr_${item.id}">
+                <div>${item.speakerA}</div>
+                <div>${item.speakerB}</div>
+              </div>
+            </div>
+          ` : ''}
+          <div class="q-text">${item.q}</div>
+          <div class="options" id="opts_${item.id}">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" onclick="checkAns('${item.id}', ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explain" id="exp_${item.id}"><strong>Bedah Jawaban:</strong> ${item.exp}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function checkAns(qId, chosenIdx) {
+    const item = quizData.find(x => x.id === qId);
+    const btns = document.querySelectorAll(`#opts_${qId} .opt-btn`);
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+      else if (i === chosenIdx) b.classList.add('wrong');
+    });
+    document.getElementById('exp_' + qId).style.display = 'block';
+
+    if (chosenIdx === item.ans) {
+      state.xp += 15;
+      state.wrongIds = state.wrongIds.filter(id => id !== qId);
+    } else if (!state.wrongIds.includes(qId)) {
+      state.wrongIds.push(qId);
+    }
+    setStore('ruang_toefl_itp_v3', state);
+    updateHeader();
+    renderErrors();
+  }
+
+  function removeError(qId) {
+    state.wrongIds = state.wrongIds.filter(id => id !== qId);
+    setStore('ruang_toefl_itp_v3', state);
+    renderErrors();
+  }
+
+  function renderErrors() {
+    const el = document.getElementById('errorList');
+    document.getElementById('errCount').textContent = state.wrongIds.length;
+    if (state.wrongIds.length === 0) {
+      el.innerHTML = '<p style="color:var(--success);font-weight:700;">Belum ada catatan kesalahan. Kerjakan soal di Tab Latsol untuk menguji kemampuanmu!</p>';
+      return;
+    }
+    el.innerHTML = state.wrongIds.map(id => {
+      const q = quizData.find(x => x.id === id);
+      if (!q) return '';
+      return `
+        <div class="formula" style="border-left-color:var(--danger);background:#fff5f5;">
+          <strong>[${q.cat}]</strong> ${q.q}<br>
+          <span style="color:#065f46;font-weight:700;">Kunci: ${String.fromCharCode(65 + q.ans)}. ${q.opts[q.ans]}</span><br>
+          <span>${q.exp}</span><br>
+          <button class="btn sm done" style="margin-top:8px;" onclick="removeError('${q.id}')">✓ Sudah Paham (Hapus dari Error Log)</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function calcScore() {
+    const l = parseInt(document.getElementById('lRange').value, 10);
+    const s = parseInt(document.getElementById('sRange').value, 10);
+    const r = parseInt(document.getElementById('rRange').value, 10);
+    document.getElementById('lVal').textContent = `${l} / 50`;
+    document.getElementById('sVal').textContent = `${s} / 40`;
+    document.getElementById('rVal').textContent = `${r} / 50`;
+
+    const convL = Math.round(31 + (l / 50) * 37);
+    const convS = Math.round(31 + (s / 40) * 37);
+    const convR = Math.round(31 + (r / 50) * 36);
+    const total = Math.round(((convL + convS + convR) * 10) / 3);
+
+    document.getElementById('totalScore').textContent = total;
+    const targetEl = document.getElementById('scoreTarget');
+    if (total >= 550) {
+      targetEl.textContent = 'Luar Biasa! Memenuhi syarat Beasiswa LPDP, S2/S3 & Instansi!';
+      targetEl.style.color = '#34d399';
+    } else if (total >= 500) {
+      targetEl.textContent = 'Bagus! Lolos syarat CPNS, BUMN, Yudisium S1 & LPDP Dalam Negeri.';
+      targetEl.style.color = '#38bdf8';
+    } else if (total >= 450) {
+      targetEl.textContent = 'Cukup untuk syarat kelulusan S1 reguler. Tingkatkan Structure agar tembus 500+!';
+      targetEl.style.color = '#fbbf24';
+    } else {
+      targetEl.textContent = 'Perlu penguatan dasar Grammar & Vocabulary. Mulai dari Hari 1!';
+      targetEl.style.color = '#f87171';
+    }
+  }
+
+  function updateHeader() {
+    document.getElementById('xpVal').textContent = state.xp;
+    const lvl = state.xp >= 500 ? 'Grandmaster 600+' : state.xp >= 220 ? 'Pejuang 550' : 'Pemburu 450';
+    document.getElementById('lvlVal').textContent = lvl;
+    const totalItems = 30 + materiData.length;
+    const doneItems = state.doneDays.length + state.doneMateri.length;
+    const pct = Math.round((doneItems / totalItems) * 100);
+    document.getElementById('progText').textContent = pct + '%';
+    document.getElementById('progBar').style.width = pct + '%';
+  }
+
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  renderSchedule();
+  renderTips();
+  renderMateri();
+  renderResources();
+  renderQuiz();
+  renderErrors();
+  calcScore();
+</script>
+</body>
+</html>
